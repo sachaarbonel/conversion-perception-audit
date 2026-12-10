@@ -9,6 +9,7 @@ Instead of giving generic copywriting opinions, the skill grounds every finding 
 ### 1. Ground-Truth Site & AI Crawler Inventory (Phase 1)
 - Maps header navigation, footer links, `#anchor` targets, and real CTA destinations (catching label-to-destination lies, duplicate `Sign in` / `Sign up` routes, signed-in signup loops, and cross-page contradictions).
 - Checks `robots.txt`, `sitemap.xml`, `llms.txt`, and live HTTP access for AI search crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `GPTBot`, `Google-Extended`, `Googlebot`).
+- Audits AI snippet hygiene across first-party copy, docs, OpenAPI descriptions, benchmarks, and SSR images: self-sabotaging disclaimers, worst-case framing, stale proof, and hidden trust/privacy capabilities.
 
 ### 2. 6-Pillar On-Page Behavioral Rubric (Phase 2)
 Evaluates your live pages and codebase against [references/conversion-rubric.md](./references/conversion-rubric.md):
@@ -30,6 +31,8 @@ Instantiates [references/ai-perception-prompts.md](./references/ai-perception-pr
 
 ### 4. Prioritized Fix Backlog (Phase 4)
 Cross-references what humans experience on-page with what AIs perceive and cite using [references/report-template.md](./references/report-template.md), producing an executive scorecard and a **P0 / P1 / P2** backlog mapped to exact files, URLs, and off-site citation targets.
+
+Includes an own-site quote audit tracing AI-cited limitations to their sources, prioritizing self-inflicted copy leaks separately from true product gaps and off-site authority gaps.
 
 ## Install
 

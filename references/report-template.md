@@ -39,6 +39,14 @@ For each competitor cluster (`Cluster A`, `Cluster B`, `Cluster C`):
 - **Where competitors beat `{{PRODUCT}}` in AI perception:** exact features, platforms, proof, or pricing anchors competitors win on.
 - **Perceived inaccuracies or outdated facts:** anything AI got wrong because the site didn't state it clearly (or structured data/comparison pages were missing).
 
+### Self-Inflicted AI Snippet Leaks (Own-Site Quote Audit)
+
+Trace each AI-cited limitation to its source; use this table for confirmed own-site echoes. Separate true product gaps and off-site authority gaps, and mark unattributed AI claims as unverified rather than inventing a source.
+
+| AI Limitation Cited | Exact Own-Site Source File/URL | Why It Hurts | Grounded Replacement Copy |
+| :--- | :--- | :--- | :--- |
+| Verbatim negative bullet + prompt/engine | Exact quoted passage + live source URL + file/lines if available | Misleading expectation, stale caveat, or hidden verified capability | Proposed copy + supporting evidence; preserve material limits and conditions |
+
 ---
 
 ## 4. On-Page Behavioral Audit Findings (6 Pillars)
@@ -54,6 +62,7 @@ Group concrete issues found on-site / in codebase by pillar, each with:
 ## 5. Prioritized Action Backlog
 
 ### P0 — Ship Immediately (On-Site Scent, Clarity & Trust Fixes)
+- Confirmed self-inflicted AI snippet leaks first: replace defensive or obsolete own-site wording with verified strengths, typical performance, and constructive boundaries; link each fix to the quote audit above.
 - Copy, CTA honesty, nav/footer scent, transparent free-tier limits, clickable/accurate FAQ & roadmap links, mid-page continuation links.
 
 ### P1 — High-Leverage Conversion & GEO Assets (1–2 Weeks)

@@ -54,6 +54,8 @@ Instantiate the placeholders below for the target product before running in **Go
 ### Prompt 8 — Devil's Advocate ("Why NOT `{{PRODUCT}}`?")
 > I am considering signing up for `{{PRODUCT}}` (`{{DOMAIN}}`). Play devil's advocate: what are the strongest reasons NOT to choose `{{PRODUCT}}` compared to `{{TOP_COMPETITORS_AND_DIY}}`? Check for red flags like `{{TOP_OBJECTIONS}}`.
 
+**Source Trace:** Trace every negative bullet or *"Limitation to Watch Out For"* to its source URL and exact supporting passage. Check whether AI is citing third-party criticism or echoing the brand's own overly defensive docs, `llms.txt`, OpenAPI descriptions, FAQs, or stale benchmark pages. Mark claims without a verified source as unattributed; distinguish self-inflicted copy leaks from current product limitations and independent criticism.
+
 ### Prompt 9 — Pricing & Value-Anchor Perception
 > Compare the pricing and free-tier value of `{{PRODUCT}}` (`{{PRICING_SUMMARY}}`) against `{{ALL_KEY_COMPETITORS}}`. Does `{{PRODUCT}}` feel like a serious specialized tool or an indie experiment? What would make a hesitant buyer commit to a paid plan?
 
