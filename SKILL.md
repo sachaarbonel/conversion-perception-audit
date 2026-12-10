@@ -36,7 +36,11 @@ Never audit from guesses. Inspect the actual rendered pages, links, routes, craw
 1. List all header navigation links, footer columns, anchor targets (`#id`), primary/secondary CTAs, and their **real destinations** (explicitly check whether `Sign in` and `Sign up` route to distinct modes/URLs).
 2. Verify every comparison page, roadmap item, free-tier limit, and pricing route that actually exists so you catch **label-to-destination lies**, **404 risks**, **stale version/CLI/pricing copy**, and **cross-page contradictions**.
 3. Check whether returning signed-in users hit signup loops on landing/pricing pages, and whether free utility/micro-tool pages clearly distinguish unlimited free tools from gated account limits.
-4. **AI Crawler & Indexability Gate:** inspect `robots.txt`, `sitemap.xml`, `llms.txt` (if present), and live HTTP status codes for AI search bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `GPTBot`, `Google-Extended`, `Googlebot`) to verify no accidental WAF/CDN blocks or stale machine-readable summaries.
+4. **AI Crawler, Copy & Indexability Gate:** inspect `robots.txt`, `sitemap.xml`, `llms.txt` (if present), and live HTTP status codes for AI search bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `GPTBot`, `Google-Extended`, `Googlebot`) to verify no accidental WAF/CDN blocks or stale machine-readable summaries. Scan first-party AI-harvested surfaces: `llms.txt`, OpenAPI descriptions, `/docs`, `/benchmarks`, FAQ sections, hero/H2 headings, and raw SSR HTML `<img>` tags.
+   - **Self-Inflicted AI Snippet Leaks:** flag overly defensive H2s, FAQs, and self-deprecating caveats that AI Overviews could extract verbatim into *"Limitations to Watch Out For"*. Preserve honest boundaries; record exact source text and distinguish potential leaks from observed AI quotes.
+   - **Worst-Case Framing:** flag hard API timeout ceilings or edge-case limits presented as typical user expectations without measured p50/p95 turnaround and workload context. Lead with verified typical performance, then explain safety ceilings; record missing measurements rather than inventing them.
+   - **Stale Proof & SSR Image Gaps:** compare public benchmark visuals and capability caveats with current live behavior, including resolved artifacts or limitations still conceded on comparison pages. Inspect raw HTML for empty/unhydrated `<img>` assets or client-only previews missing static `src` or descriptive `alt`.
+   - **Invisible Enterprise Trust & Privacy:** check whether implemented stateless/zero-retention API modes, zero-training policies, local processing, or security docs are discoverable to crawlers and AI buyers. Verify scope and conditions before surfacing guarantees.
 
 ---
 
@@ -77,9 +81,9 @@ Read [references/ai-perception-prompts.md](./references/ai-perception-prompts.md
 Read [references/report-template.md](./references/report-template.md) and deliver a crisp report that cross-references **what humans experience on-page (Phase 2)** with **what AIs perceive and cite (Phase 3)**:
 
 1. **Executive Scorecard:** grade each of the 6 behavioral pillars + AI Discovery + AI Conversion Conviction + Citation Independence.
-2. **Where AI Perception Diverges from Product Reality:** separate **messaging/proof gaps** (fixable on-site today) from **missing product proof** (demos, transparent quotas, benchmarks) and **off-site authority gaps** (Reddit, YouTube, third-party comparisons/reviews).
+2. **Where AI Perception Diverges from Product Reality:** distinguish **self-inflicted copy leaks** (AI quoting the site's own defensive or stale words against it) from other **messaging/proof gaps** (fixable on-site today), **missing product proof** (demos, transparent quotas, benchmarks), **true product gaps** (verified current limitations), and **off-site authority gaps** (Reddit, YouTube, third-party comparisons/reviews). Trace negative claims to source URLs and record confirmed own-site quotes in the quote audit table; never reframe a real product gap as merely a copy problem.
 3. **Prioritized Action Plan (P0 / P1 / P2):**
-   - **P0 (Quick on-site copy/scent/proof wins):** shippable immediately with exact file/component targets.
+   - **P0 (Quick on-site copy/scent/proof wins):** prioritize confirmed self-inflicted copy leaks as highest-leverage fixes because AI Overviews are quoting the site's own words against it. Supply exact file/component targets and grounded replacement copy that preserves material limitations.
    - **P1 (Missing comparison pages, interactive proof, & pricing/quota clarity):** high-leverage conversion & GEO assets.
    - **P2 (Off-site citation & authority building):** independent reviews, demos, and community presence where AIs actually pull sources.
 4. **Verification Gate (if implementing fixes):** verify every new link resolves (zero 404s), copy stays aligned across FAQ/roadmap/pricing, i18n/a11y/unit tests pass, and no unverified claims are introduced.
